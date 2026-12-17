@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cvwx8oe6jqmj" path="res://assets/images/player/Player.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://ddi40fhxapqam" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="AudioStream" uid="uid://8pf7ow7x25yx" path="res://assets/audio/whoosh.wav" id="3_qhqgy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g2els"]
 atlas = ExtResource("1_3vyb7")
@@ -226,7 +227,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qlg0r")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack_down",
 "speed": 12.0
 }, {
@@ -243,7 +244,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ur7pv")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack_right",
 "speed": 12.0
 }, {
@@ -260,7 +261,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jej6c")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack_up",
 "speed": 12.0
 }, {
@@ -420,12 +421,29 @@ animations = [{
 "speed": 15.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lfkbx"]
+size = Vector2(15, 15)
+
 [node name="player" type="CharacterBody2D" unique_id=1734415059]
-position = Vector2(950, 500)
 scale = Vector2(4, 4)
 script = ExtResource("1_g2els")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1797538319]
 sprite_frames = SubResource("SpriteFrames_lfkbx")
-animation = &"dying"
-frame_progress = 0.22849023
+animation = &"attack_right"
+frame = 1
+
+[node name="SwingSword" type="AudioStreamPlayer2D" parent="." unique_id=578384635]
+position = Vector2(-1, 0.75)
+stream = ExtResource("3_qhqgy")
+pitch_scale = 3.0
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1279774323]
+position = Vector2(7.5, -0.5)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1362584888]
+shape = SubResource("RectangleShape2D_lfkbx")
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
