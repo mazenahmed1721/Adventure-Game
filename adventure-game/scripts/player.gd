@@ -17,6 +17,7 @@ func _ready() -> void:
 
 @warning_ignore("unused_parameter")
 func _physics_process(_delta: float) -> void:
+	
 	hitbox.monitoring = false
 	if Input.is_action_just_pressed("attack") and not is_attacking:
 		attack()
@@ -76,7 +77,7 @@ func update_hitbox_offset() -> void:
 	match last_direction:
 		Vector2.LEFT:
 			hitbox.position = Vector2(-x, y)
-		Vector2.RIGHT:
+		Vector2.RIGHT: 
 			hitbox.position = Vector2(x, y)
 		Vector2.UP:
 			hitbox.position = Vector2(y, -x)
@@ -86,5 +87,5 @@ func update_hitbox_offset() -> void:
 
 
 func _on_hitbox_body_entered(body: Node2D) -> void:
-	if is_attacking:
+	if is_attacking and body.name.begins_with("Slime"):
 		print("HIIIIIIII")

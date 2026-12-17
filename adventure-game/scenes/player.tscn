@@ -421,17 +421,25 @@ animations = [{
 "speed": 15.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vicex"]
+size = Vector2(12.75, 9)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lfkbx"]
 size = Vector2(15, 15)
 
 [node name="player" type="CharacterBody2D" unique_id=1734415059]
+position = Vector2(576, 324)
 scale = Vector2(4, 4)
 script = ExtResource("1_g2els")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1797538319]
 sprite_frames = SubResource("SpriteFrames_lfkbx")
-animation = &"attack_right"
-frame = 1
+animation = &"idle_right"
+frame_progress = 0.7772736
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1401624481]
+position = Vector2(-0.625, 4.75)
+shape = SubResource("RectangleShape2D_vicex")
 
 [node name="SwingSword" type="AudioStreamPlayer2D" parent="." unique_id=578384635]
 position = Vector2(-1, 0.75)
@@ -440,6 +448,7 @@ pitch_scale = 3.0
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=1279774323]
 position = Vector2(7.5, -0.5)
+collision_mask = 2
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1362584888]

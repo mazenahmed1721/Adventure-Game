@@ -11,12 +11,13 @@ config_version=5
 [application]
 
 config/name="Adventure Game"
-run/main_scene="uid://umsuhv53sv5m"
+run/main_scene="uid://bjvpjopivmlpl"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
 [display]
 
+window/size/initial_position=Vector2i(200, 300)
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
